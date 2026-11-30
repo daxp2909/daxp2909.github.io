@@ -205,13 +205,17 @@
     box-shadow: 1px 1px 0 var(--pencil-dark);
   }
   
-  #hamburger{display:none;font-size:2rem;background:none;border:none;cursor:pointer;color:var(--pencil)}
-  #sideMenu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;visibility:hidden;transition:opacity .25s}
+  #hamburger{display:none;font-size:2rem;background:none;border:none;cursor:pointer;color:var(--pencil);min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  /* overflow:hidden matters: the drawer parks at left:-260px, which otherwise
+     widens the page by 6px and lets phones scroll sideways. */
+  #sideMenu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;visibility:hidden;overflow:hidden;transition:opacity .25s}
   #sideMenu.open{opacity:1;visibility:visible}
   .drawer{position:absolute;top:0;left:-260px;width:260px;height:100%;background:var(--paper);box-shadow:4px 0 12px rgba(0,0,0,.15);transition:left .3s ease;display:flex;flex-direction:column;padding:1rem 0}
   #sideMenu.open .drawer{left:0}
   .drawer a{padding:1rem 1.5rem;font-family:'Kalam',cursive;font-size:1.25rem;border-bottom:1px dashed var(--pencil)}
-  .closeBtn{align-self:flex-end;margin:0 .5rem .5rem;font-size:2rem;background:none;border:none;color:var(--pencil)}
+  .closeBtn{align-self:flex-end;margin:0 .5rem .5rem;font-size:2rem;background:none;border:none;
+    color:var(--pencil);min-width:44px;min-height:44px;display:inline-flex;
+    align-items:center;justify-content:center;cursor:pointer}
   
   .drawer a {
     transition: transform .15s, box-shadow .15s;
@@ -221,7 +225,7 @@
     box-shadow: 1px 1px 0 var(--pencil-dark);
   }
   
-  @media(max-width:768px){#hamburger{display:block}#desktopNav{display:none}}
+  @media(max-width:768px){#hamburger{display:inline-flex}#desktopNav{display:none}}
   @media(min-width:769px){#hamburger{display:none}#desktopNav{display:flex;align-items:center}}
   
   /* ---- Hero sketch grid ---- */
@@ -485,7 +489,7 @@
     border:none;padding:.6rem 1.2rem;cursor:pointer;
     border-radius:var(--radius);box-shadow:var(--shadow)
   }
-  footer{text-align:center;padding:2rem 0;font-size:.9rem;color:var(--pencil-light)}
+  footer{text-align:center;padding:2rem 0;font-size:1rem;color:var(--pencil-light)}
   
   /* ---- Animations & Interactions ---- */
   .drawer a{
@@ -666,21 +670,11 @@
     display: inline-block;
     padding: 0 1rem;
   }
+  /* Section headings are plain text on purpose: the flanking rules read as
+     machine-generated decoration. Removed. */
   .section-header h2::before, .section-header h2::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 50px;
-    height: 2px;
-    background: var(--pencil-light);
-  }
-  .section-header h2::before {
-    right: 100%;
-    transform: translateY(-50%) rotate(-2deg);
-  }
-  .section-header h2::after {
-    left: 100%;
-    transform: translateY(-50%) rotate(2deg);
+    content: none;
+    display: none;
   }
   
   /* ---- Interactive Particles ---- */
@@ -804,27 +798,32 @@
   }
   
   /* ---- Download Resume ---- */
+  /* Was Material blue #2196f3 - read as a bootstrap widget dropped into a
+     notebook. Now it matches the sticky notes and pencil borders. */
   .download-resume {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--interview-blue);
-    color: white;
-    border: 2px dashed var(--pencil);
-    display: flex;
+    height: 46px;
+    padding: 0 1rem;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: .45rem;
+    border-radius: var(--radius);
+    background: var(--sticky-yellow);
+    color: var(--pencil-dark);
+    border: 1.5px solid var(--pencil);
+    box-shadow: 2px 2px 0 var(--pencil-dark);
     cursor: pointer;
     z-index: 15;
-    box-shadow: var(--shadow);
-    font-size: 1.5rem;
-    transition: transform 0.3s;
+    font-family: 'Kalam', cursive;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
   }
   .download-resume:hover {
-    transform: scale(1.1) rotate(15deg);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--pencil-dark);
   }
   
   /* ---- Value Proposition Section ---- */
@@ -891,9 +890,9 @@
   .case-study-tag {
     background: var(--pencil-light);
     color: var(--paper);
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 15px;
-    font-size: 0.8rem;
+    font-size: 0.86rem;   /* 12px at the 14px mobile root, was 11.2px */
   }
   .case-study-content {
     display: grid;
@@ -952,6 +951,10 @@
     color:var(--pencil);margin:.1rem 0 .5rem;
     border-bottom:1.5px dashed var(--pencil-light);
     display:inline-block;padding-bottom:.15rem;
+  }
+  /* Small inline links get a comfortable touch area without changing layout */
+  a[href^="mailto:"], .social-icon, .contact-option a{
+    display:inline-block;padding:.35rem 0;
   }
   /* ---- Hero actions ---- */
   .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 .4rem}
@@ -1288,16 +1291,16 @@
   /* Availability badge adjustments */
   @media (max-width: 768px) {
     .availability-badge {
-      font-size: 0.8rem;
-      padding: 5px 12px;
+      font-size: 0.86rem;   /* 12px at the 14px mobile root */
+      padding: 6px 13px;
     }
   }
   /* Download resume button adjustments */
   @media (max-width: 480px) {
     .download-resume {
-      width: 45px;
-      height: 45px;
-      font-size: 1.2rem;
+      height: 40px;
+      padding: 0 .7rem;
+      font-size: .9rem;
       bottom: 15px;
       right: 15px;
     }
@@ -1348,10 +1351,6 @@
   }
   /* Section header adjustments */
   @media (max-width: 768px) {
-    .section-header h2::before, 
-    .section-header h2::after {
-      width: 20px;
-    }
   }
   /* CTA section adjustments */
   @media (max-width: 480px) {
@@ -1412,7 +1411,7 @@
   /* Footer adjustments */
   @media (max-width: 480px) {
     footer {
-      font-size: 0.8rem;
+      font-size: 0.95rem;   /* was 0.8rem -> 11.2px, below the 12px floor */
       padding: 1.5rem 0;
     }
   }
@@ -1546,7 +1545,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="interactive-bg" id="interactiveBg"></div>
 <!-- Download Resume Button -->
 <a href="Dax_Patel_CV.pdf" target="_blank" rel="noopener" class="download-resume" title="Download Resume (PDF)" id="downloadResume">
-  📄
+  <span aria-hidden="true">📄</span><span>Résumé</span>
 </a>
 <header>
   <span class="logo">Dax Patel</span>
@@ -1678,7 +1677,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <h1 class="handwritten">Dax&nbsp;<span style="color:var(--accent)">Patel</span></h1>
         <p class="hero-role">Project Manager · Agile delivery &amp; product</p>
-        <h2 class="handwritten">Clean boards, clear priorities, straight conversations. I help teams ship — and adapt when no two projects are ever the same.</h2>
+        <h2 class="handwritten">Clean boards, clear priorities, straight conversations. I help teams ship, and adapt when no two projects are ever the same.</h2>
       </div>
       <!-- Replace with your sketch -->
       <img class="profile-sketch" src="profile.jpg" alt="Dax Patel sketch">
@@ -1720,7 +1719,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     
     <div class="value-prop">
-      <h3>I don't just complete projects—I create value that lasts</h3>
+      <h3>I don't just complete projects. I create value that lasts.</h3>
       <p>As a project manager, I focus on delivering immediate results while building long-term capabilities. My approach ensures that each project strengthens your team's processes and skills.</p>
       
       <div class="value-points">
@@ -1800,7 +1799,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <ul>
             <li>Managed end-to-end delivery, coordinating stakeholders and engineering teams to ensure <b>on-time deployment</b>.</li>
             <li>Ran requirement-gathering sessions to define scope and deliverables for software products.</li>
-            <li>Acted as the key bridge between clients and developers — clear task breakdowns, deadline alignment, and minimal distractions.</li>
+            <li>Acted as the key bridge between clients and developers, keeping task breakdowns clear, deadlines aligned, and distractions low.</li>
             <li>Designed and iterated <u>custom workflows</u> and <u>process diagrams</u> to increase productivity and <b>reduce scope creep</b>.</li>
             <li>Managed <u>resource allocation</u>, handled shifting priorities, and ensured transparent reporting on project status.</li>
             <li>Delivered projects <b>on time</b>, receiving <b>positive feedback</b> for structured communication and risk handling.</li>
@@ -1847,7 +1846,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="win-card">
         <div class="win-icon">🏆</div>
         <h3>Semi-Finalist</h3>
-        <p>Code Unnati Innovation Marathon — pitched and prototyped under time pressure.</p>
+        <p>Code Unnati Innovation Marathon. Pitched and prototyped under time pressure.</p>
       </div>
       <div class="win-card">
         <div class="win-icon">📊</div>
@@ -1862,7 +1861,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="win-card">
         <div class="win-icon">🔥</div>
         <h3>1000+ Day Streak</h3>
-        <p>Consistent daily coding practice — discipline I bring to delivery.</p>
+        <p>Consistent daily coding practice, and the discipline I bring to delivery.</p>
       </div>
     </div>
   </section>
@@ -1953,7 +1952,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <div class="case-study">
       <div class="case-study-header">
-        <h3 class="case-study-title">Flow — Smart Traffic Signals</h3>
+        <h3 class="case-study-title">Flow / Smart Traffic Signals</h3>
         <div class="case-study-tags">
           <span class="case-study-tag">Project Lead</span>
           <span class="case-study-tag">Systems</span>
@@ -2005,12 +2004,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="case-study-details">
           <h4>The Challenge</h4>
-          <p>Tender documents are long, repetitive and easy to misread — a single missed clause can cost a bid. Analysing them manually is slow and inconsistent.</p>
+          <p>Tender documents are long, repetitive and easy to misread. A single missed clause can cost a bid, and reading them by hand is slow and inconsistent.</p>
           <h4>My Approach</h4>
           <ul>
             <li>Built a full-stack AI tender analysis system end to end, solo.</li>
             <li>Designed a <b>custom database</b> and a scalable API for document ingestion.</li>
-            <li>Owned deployment and infrastructure myself — no hand-offs.</li>
+            <li>Owned deployment and infrastructure myself, with no hand-offs.</li>
           </ul>
           <div class="case-study-results">
             <h4>Results</h4>
@@ -2037,7 +2036,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="case-study-details">
           <h4>The Challenge</h4>
-          <p>Most ideas die slowly — after weeks of effort — because nobody pressure-tested them first.</p>
+          <p>Most ideas die slowly, after weeks of effort, because nobody pressure-tested them first.</p>
           <h4>My Approach</h4>
           <ul>
             <li>Designed a simple tool that surfaces the <b>top three reasons an idea could fail</b>.</li>
